@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Test a crocette – Freud (30 domande)</title>
+  <style>
+    :root{--bg:#0b0c10;--panel:#14161d;--text:#e8e8ea;--muted:#b7b7c2;--accent:#7aa2ff;--ok:#3ddc97;--bad:#ff6b6b;--border:rgba(255,255,255,.10);}
+    *{box-sizing:border-box;}
+    body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;background:radial-gradient(1200px 800px at 20% 0%,rgba(122,162,255,.18),transparent 55%),radial-gradient(900px 600px at 90% 20%,rgba(61,220,151,.10),transparent 60%),var(--bg);color:var(--text);line-height:1.35;}
+    header{padding:22px 16px;border-bottom:1px solid var(--border);background:rgba(20,22,29,.6);backdrop-filter:blur(10px);position:sticky;top:0;z-index:2;}
+    header .row{max-width:980px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+    h1{font-size:18px;margin:0;letter-spacing:.2px;}
+    .pill{font-size:12px;color:var(--muted);border:1px solid var(--border);padding:6px 10px;border-radius:999px;}
+    main{max-width:980px;margin:18px auto 60px;padding:0 16px;}
+    .card{background:rgba(20,22,29,.78);border:1px solid var(--border);border-radius:16px;padding:16px;margin:14px 0;}
+    .btn{appearance:none;border:1px solid var(--border);background:rgba(122,162,255,.12);color:var(--text);padding:10px 12px;border-radius:12px;cursor:pointer;font-weight:600;}
+    .btn:hover{border-color:rgba(122,162,255,.45);background:rgba(122,162,255,.18);}
+    .btn.secondary{background:rgba(255,255,255,.06);}
+    .btn.danger{background:rgba(255,107,107,.12);}
+    .btn:disabled{opacity:.55;cursor:not-allowed;}
+    .row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+    input[type="text"]{width:min(420px,100%);padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--text);outline:none;}
+    input[type="text"]:focus{border-color:rgba(122,162,255,.55);}
+    .qhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px;}
+    .qnum{font-weight:800;color:var(--accent);}
+    .qtext{font-size:15px;margin:0;}
+    .opt{display:flex;gap:10px;padding:10px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.04);margin:8px 0;cursor:pointer;}
+    .opt:hover{border-color:rgba(255,255,255,.18);}
+    .opt input{margin-top:3px;}
+    .muted{color:var(--muted);font-size:13px;}
+    .progress{height:10px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;border:1px solid var(--border);min-width:220px;}
+    .bar{height:100%;width:0%;background:linear-gradient(90deg,rgba(122,162,255,.9),rgba(61,220,151,.9));transition:width .25s ease;}
+    .score{font-size:22px;font-weight:900;letter-spacing:.2px;}
+    .tag{display:inline-block;padding:4px 8px;border-radius:999px;border:1px solid var(--border);font-size:12px;color:var(--muted);}
+    .tag.ok{color:var(--ok);border-color:rgba(61,220,151,.35);background:rgba(61,220,151,.08);}
+    .tag.bad{color:var(--bad);border-color:rgba(255,107,107,.35);background:rgba(255,107,107,.08);}
+    details{border:1px solid var(--border);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.03);}
+    summary{cursor:pointer;font-weight:700;}
+    .small{font-size:12px;color:var(--muted);}
+    footer{max-width:980px;margin:0 auto 30px;padding:0 16px;color:var(--muted);font-size:12px;}
+    .kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;padding:2px 6px;border:1px solid var(--border);border-radius:8px;background:rgba(255,255,255,.05);color:var(--text);font-size:12px;}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <div>
+        <h1>Test a crocette – Freud (30 domande)</h1>
+        <div class="muted">Offline, stile “test online”: selezioni le risposte → invii → ottieni punteggio + report.</div>
+      </div>
+      <div class="row2">
+        <div class="pill" id="who">Candidato: —</div>
+        <div class="progress" aria-label="Progresso"><div class="bar" id="bar"></div></div>
+        <div class="pill" id="prog">0/30</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="start">
+      <h2 style="margin:0 0 6px 0;">Prima di iniziare</h2>
+      <div class="muted">Inserisci il nome (facoltativo). Puoi anche esportare le tue risposte in JSON a fine test.</div>
+      <div class="row2" style="margin-top:12px;">
+        <input id="name" type="text" placeholder="Nome e cognome (facoltativo)" />
+        <button class="btn" id="btnStart">Inizia il test</button>
+        <button class="btn secondary" id="btnDemo" title="Compila a caso per vedere come funziona">Demo</button>
+      </div>
+      <div class="small" style="margin-top:10px;">
+        Suggerimento: usa <span class="kbd">Tab</span> per scorrere le opzioni; <span class="kbd">Spazio</span> per selezionare.
+      </div>
+    </section>
+
+    <section id="quiz" style="display:none;">
+      <div class="card">
+        <div class="row2" style="justify-content:space-between;">
+          <div class="muted">Rispondi a tutte le domande. Puoi cambiare risposta finché non invii.</div>
+          <div class="row2">
+            <button class="btn secondary" id="btnSave">Salva risposte (local)</button>
+            <button class="btn danger" id="btnReset">Azzera</button>
+            <button class="btn" id="btnSubmit">Invia test</button>
+          </div>
+        </div>
+      </div>
+      <div id="qwrap"></div>
+    </section>
+
+    <section id="result" style="display:none;">
+      <div class="card">
+        <div class="row2" style="justify-content:space-between;">
+          <div>
+            <div class="score" id="score">—</div>
+            <div class="muted" id="scoreDetail">—</div>
+          </div>
+          <div class="row2">
+            <button class="btn secondary" id="btnExport">Esporta risposte (JSON)</button>
+            <button class="btn secondary" id="btnReviewToggle">Mostra/Nascondi report</button>
+            <button class="btn" id="btnRestart">Ricomincia</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="review" style="display:none;">
+        <h2 style="margin:0 0 10px 0;">Report domanda per domanda</h2>
+        <div class="muted" style="margin-bottom:10px;">✅ = corretta · ❌ = errata · ⚪ = non risposta</div>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>Creato da ChatGPT. Contenuti basati esclusivamente sul documento caricato dall’utente (slide su Freud).</div>
+  </footer>
+
+<script>
+  const QUESTIONS = [{"q": "Secondo le slide, quale evento contribuì in modo decisivo a spostare l’attenzione di Freud dal cervello alla mente?", "opts": ["Le dimostrazioni di Jean-Martin Charcot e Hippolyte Bernheim sull’ipnosi", "La scoperta dei neuroni specchio in neurofisiologia", "L’invenzione del test di Rorschach", "La pubblicazione di *Al di là del principio di piacere*"], "ans": 0}, {"q": "Charcot mostrò che alcuni sintomi fisici (es. anestesia “a guanto”, paralisi, cecità) potevano dipendere soprattutto da:", "opts": ["Lesioni neurologiche periferiche", "Un’idea estranea alla coscienza (pensieri del paziente su parti del corpo)", "Una debolezza costituzionale dei muscoli", "Un eccesso di stimolazione sensoriale notturna"], "ans": 1}, {"q": "Nel caso di Anna O., Breuer osservò che il miglioramento avveniva soprattutto quando:", "opts": ["Si intensificava la suggestione ipnotica per eliminare i sintomi", "La paziente associava liberamente e scaricava emotivamente (abreazione) ricordi legati al “fatto originario”", "Venivano prescritti sedativi e riposo prolungato", "Il terapeuta interpretava immediatamente il transfert"], "ans": 1}, {"q": "Negli *Studi sull’isteria* (Freud e Breuer, 1892-1895), l’isteria viene spiegata principalmente come:", "opts": ["Una malattia degenerativa del sistema nervoso centrale", "Effetto di ricordi bloccati e delle emozioni a essi associate che riemergono come sintomi", "Conseguenza diretta di traumi sempre reali e verificabili", "Risultato di una mancanza di volontà cosciente"], "ans": 1}, {"q": "Perché, secondo Freud, alcune idee e sentimenti si dissociano e diventano inaccessibili alla coscienza (nell’isteria)?", "opts": ["Perché emergono solo durante stati di coscienza alterati (spiegazione di Breuer)", "Perché il loro contenuto è perturbante, inaccettabile e in conflitto con il resto della mente", "Perché non sono mai stati appresi linguisticamente", "Perché appartengono esclusivamente alla realtà esterna"], "ans": 1}, {"q": "Quale limite dell’ipnosi spinse Freud verso una tecnica diversa?", "opts": ["I ricordi emersi in ipnosi si perdevano di nuovo dopo la trance, senza consapevolezza esperienziale stabile", "L’ipnosi funzionava solo con bambini in età prescolare", "L’ipnosi aumentava sempre e comunque i sintomi somatici", "L’ipnosi impediva qualunque tipo di narrazione"], "ans": 0}, {"q": "Nelle slide, la “resistenza” viene descritta come:", "opts": ["Una prova che il paziente sta simulando i sintomi", "Una forza/difesa che mantiene lontani dalla coscienza ricordi e contenuti sgradevoli", "Un disturbo motorio dovuto a danno cerebellare", "Un indice di elevata motivazione cosciente"], "ans": 1}, {"q": "La seconda tappa del percorso creativo di Freud (“Il desiderio sessuale”) è segnata, tra l’altro, dalla svolta secondo cui eventi traumatici ritenuti reali potevano essere:", "opts": ["Prodotti di fantasie, spostando l’attenzione su fattori interni e sul desiderio inconscio", "Sempre falsi e quindi clinicamente irrilevanti", "Spiegati esclusivamente dalla genetica mendeliana", "Derivati unicamente da stimoli sensoriali esterni"], "ans": 0}, {"q": "Per Freud, il sogno è definito nelle slide come:", "opts": ["Un racconto privo di significato che riflette solo rumori esterni", "Un sostituto deformato di qualcos’altro sconosciuto al sognatore", "Una percezione veridica del futuro", "Un’espressione cosciente di decisioni razionali"], "ans": 1}, {"q": "Secondo le slide, i sogni possono essere considerati soprattutto come:", "opts": ["Soddisfacimenti camuffati di desideri conflittuali", "Rappresentazioni dirette e non deformate dei ricordi", "Attività senza relazione con la rimozione", "Effetti di un principio di dispiacere"], "ans": 0}, {"q": "Nella teoria del sogno, come si distinguono “pensieri onirici latenti” e “contenuto onirico manifesto”?", "opts": ["I latenti sono il sogno ricordato; il manifesto è ciò che resta inconscio", "I latenti sono i veri significati sottoposti a distorsione; il manifesto è il sogno così come viene vissuto e ricordato", "I latenti sono percezioni esterne; il manifesto è attività sensoriale interna", "I latenti sono sempre razionali; il manifesto è sempre illogico"], "ans": 1}, {"q": "Il “lavoro onirico” include (tra gli altri) meccanismi complessi come:", "opts": ["Condensazione e spostamento (oltre a simbolizzazione e altri processi)", "Amplificazione e verifica empirica", "Deduzione e falsificazione", "Memorizzazione intenzionale e ripetizione mnemonica"], "ans": 0}, {"q": "Nelle slide, la CONDENSAZIONE nel sogno indica che:", "opts": ["Un investimento affettivo viene spostato da un contenuto a un altro più innocuo", "Molteplici investimenti affettivi si fondono in un unico contenuto psichico aumentando intensità ed efficacia", "Il sogno viene reso coerente tramite narrazione secondaria", "Il sogno è composto solo da immagini visive realistiche"], "ans": 1}, {"q": "Nelle slide, lo SPOSTAMENTO nel sogno indica che:", "opts": ["Il sogno protegge il sonno da stimoli sensoriali", "L’investimento affettivo di una rappresentazione disturbante viene separato e spostato su una più innocua", "I contenuti latenti vengono omessi del tutto", "Il sogno viene sempre organizzato secondo logica formale"], "ans": 1}, {"q": "Che cosa fa l’ELABORAZIONE SECONDARIA, secondo la descrizione in slide?", "opts": ["Trasforma energia legata in energia libera", "Assegna logicità e coerenza al sogno, conferendogli un senso (anche nel racconto)", "Produce esclusivamente simboli sessuali", "Impedisce al sognatore di ricordare il sogno"], "ans": 1}, {"q": "Secondo le slide, lo scopo del sogno è principalmente:", "opts": ["Disturbare il sonno per segnalare pericoli reali", "L’appagamento allucinatorio di un desiderio represso in forma accettabile, garantendo la continuità del sonno", "Eliminare la necessità del principio di realtà", "Far emergere alla coscienza contenuti senza alcuna deformazione"], "ans": 1}, {"q": "Nei *Tre saggi sulla teoria sessuale* (1905), le slide sottolineano che i desideri inconsci inaccettabili (forza motrice del sintomo) sono sempre di natura:", "opts": ["Religiosa", "Morale", "Sessuale e presenti a partire dall’infanzia", "Esclusivamente sociale"], "ans": 2}, {"q": "Nelle slide, il TRANSFERT viene definito come:", "opts": ["Ricordo cosciente di eventi infantili senza relazione col presente", "Spostamento di schemi di sentimenti/pensieri/comportamenti dell’infanzia su una persona della relazione attuale", "Solo un ostacolo che va eliminato rapidamente", "Un fenomeno esclusivo delle psicosi"], "ans": 1}, {"q": "Secondo le slide, pur potendo apparire un ostacolo, il transfert rappresenta in realtà:", "opts": ["Il migliore alleato di terapeuta e paziente nel tentativo di risolvere la nevrosi", "Una prova di simulazione del paziente", "Un segno di danno organico", "Un evento casuale privo di determinismo"], "ans": 0}, {"q": "Nelle slide, la pulsione è descritta come:", "opts": ["Un riflesso motorio automatico senza rappresentazione psichica", "Un costrutto teorico: rappresentante psichico degli stimoli provenienti dal corpo che raggiungono la psiche", "Un contenuto del conscio sempre accessibile", "Un pensiero secondario regolato solo dal principio di realtà"], "ans": 1}, {"q": "Nel modello delle pulsioni, perché gli stimoli interni sono cruciali rispetto a quelli esterni?", "opts": ["Perché gli stimoli interni possono essere evitati facilmente, quelli esterni no", "Perché gli stimoli interni si accumulano e richiedono contenimento/controllo/scarica da parte della mente", "Perché gli stimoli interni non producono mai tensione", "Perché gli stimoli interni riguardano solo la percezione visiva"], "ans": 1}, {"q": "Quale sequenza di fasi dello sviluppo psicosessuale è riportata nelle slide?", "opts": ["Orale → Sadico-anale → Fallica → Latenza → Genitale", "Orale → Genitale → Latenza → Fallica → Sadico-anale", "Fallica → Orale → Latenza → Sadico-anale → Genitale", "Sadico-anale → Orale → Genitale → Fallica → Latenza"], "ans": 0}, {"q": "Nelle slide, la FASE ORALE (fino a ~18 mesi) è associata soprattutto a:", "opts": ["Piacere legato alle mucose della defecazione", "Azione del succhiare: prima legata al nutrimento, poi gratificante di per sé", "Interesse dominante per i genitali e masturbazione", "Congelamento transitorio delle spinte sessuali per favorire lo studio"], "ans": 1}, {"q": "Nella fase sadico-anale, le slide sottolineano (tra l’altro) l’idea dell’equazione:", "opts": ["Feci–pene–bambino, collegata a fantasie inconsce sulla nascita dei bambini", "Pene–madre–sogno, collegata alla censura", "Latente–manifesto–secondario, collegata al lavoro onirico", "Io–Es–Super-Io, collegata al determinismo psichico"], "ans": 0}, {"q": "Secondo le slide, in fase fallica il bambino attribuisce l’organo genitale maschile:", "opts": ["Solo ai maschi, mai alle femmine", "A entrambi i sessi, ponendo i genitali maschili al centro della curiosità", "Solo alle femmine come “organo nascosto”", "Né ai maschi né alle femmine: è fase pre-sessuale"], "ans": 1}, {"q": "Per le slide, nella risoluzione del complesso edipico nel bambino, un ruolo centrale è svolto da:", "opts": ["Angoscia di evirazione che porta alla rinuncia dell’oggetto incestuoso e all’identificazione col padre", "Assenza di qualsiasi angoscia e scelta razionale dell’oggetto", "Ritiro della libido oggettuale e megalomania", "Elaborazione secondaria del sogno"], "ans": 0}, {"q": "Nelle slide, nella bambina l’avvio del complesso edipico è collegato soprattutto al:", "opts": ["Riconoscimento della “mancanza del pene” e conseguente spostamento dell’oggetto d’amore verso il padre", "Timore della ritorsione paterna per masturbazione", "Consolidamento immediato del Super-Io senza vicissitudini", "Primato dei genitali già a 18 mesi"], "ans": 0}, {"q": "Nelle slide, l’amore ANACLITICO (o “di appoggio”) è descritto come amore rivolto verso:", "opts": ["La figura che fornisce protezione", "Solo il proprio corpo", "Oggetti sempre proibiti dalla censura", "Eventi traumatici reali e verificabili"], "ans": 0}, {"q": "Che cosa distingue “Io ideale” e “Ideale dell’Io” nelle slide?", "opts": ["Io ideale = modello normativo autocritico; Ideale dell’Io = onnipotenza infantile", "Io ideale = ricordo di onnipotenza infantile; Ideale dell’Io = istanza-modello (come si vuole/deve essere) che induce vergogna se troppo distante", "Io ideale = parte dell’Es; Ideale dell’Io = parte del mondo esterno", "Io ideale = conscio; Ideale dell’Io = preconscio"], "ans": 1}, {"q": "Secondo la metapsicologia nelle slide, le tre coordinate per esaminare i processi psichici sono:", "opts": ["Sensoriali, motorie, linguistiche", "Dinamiche, economiche, topiche", "Cliniche, statistiche, sperimentali", "Spaziali, temporali, morali"], "ans": 1}, {"q": "Nel modello topico (prima topica) riportato nelle slide, i sistemi dell’apparato psichico sono:", "opts": ["Es, Io, Super-Io", "Inconscio, Preconscio, Conscio", "Libido, Aggressività, Narcisismo", "Trauma, Fantasia, Realtà"], "ans": 1}, {"q": "Nelle slide, l’Inconscio è regolato dal processo primario e utilizza un tipo di energia definita:", "opts": ["Energia legata", "Energia libera", "Energia morale", "Energia percettiva"], "ans": 1}, {"q": "Secondo le slide, con *Al di là del principio di piacere* (1920) emerge con forza il concetto di:", "opts": ["Coazione a ripetere e dualismo pulsionale (pulsione di vita e di morte)", "Rimozione come unico meccanismo di difesa possibile", "Determinismo psichico come ipotesi abbandonata", "Psicopatologia della vita quotidiana come non significativa"], "ans": 0}, {"q": "Nel modello strutturale, l’Io viene descritto (tra l’altro) come:", "opts": ["Un sistema totalmente inconscio guidato solo dal principio di piacere", "Agente esecutivo che media tra Es, realtà esterna e Super-Io, governato dal principio di realtà", "L’istanza morale inflessibile erede del complesso edipico", "Un insieme di ricordi bloccati che causano conversione somatica"], "ans": 1}];
+  const LETTERS = ["A","B","C","D"];
+  const STORAGE_KEY = "freud_quiz_v1_answers";
+
+  const el = (id) => document.getElementById(id);
+
+  function setProgress(){
+    const answers = getAnswers();
+    const done = answers.filter(v => v !== null && v !== undefined).length;
+    el("prog").textContent = `${done}/${QUESTIONS.length}`;
+    el("bar").style.width = `${(done / QUESTIONS.length) * 100}%`;
+  }
+
+  function getAnswers(){
+    if (!window.__ANS){
+      window.__ANS = Array(QUESTIONS.length).fill(null);
+    }
+    return window.__ANS;
+  }
+
+  function renderQuiz(){
+    const wrap = el("qwrap");
+    wrap.innerHTML = "";
+    const answers = getAnswers();
+
+    QUESTIONS.forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.id = "q_" + idx;
+
+      const head = document.createElement("div");
+      head.className = "qhead";
+      head.innerHTML = `
+        <div style="display:flex; gap:10px; align-items:baseline;">
+          <div class="qnum">Domanda ${idx+1}</div>
+          <p class="qtext">${item.q}</p>
+        </div>
+        <div class="tag" id="tag_${idx}">⚪ non risposta</div>
+      `;
+
+      const opts = document.createElement("div");
+      item.opts.forEach((opt, j) => {
+        const id = `q${idx}_o${j}`;
+        const label = document.createElement("label");
+        label.className = "opt";
+        label.setAttribute("for", id);
+        label.innerHTML = `
+          <input type="radio" name="q${idx}" id="${id}" value="${j}" />
+          <div>
+            <div style="font-weight:700;">${LETTERS[j]}. <span style="font-weight:600;">${opt}</span></div>
+          </div>
+        `;
+        label.addEventListener("click", () => {
+          answers[idx] = j;
+          window.__ANS = answers;
+          updateTag(idx);
+          setProgress();
+        });
+        opts.appendChild(label);
+      });
+
+      card.appendChild(head);
+      card.appendChild(opts);
+      wrap.appendChild(card);
+
+      if (answers[idx] !== null){
+        const input = document.getElementById(`q${idx}_o${answers[idx]}`);
+        if (input) input.checked = true;
+      }
+      updateTag(idx);
+    });
+
+    setProgress();
+  }
+
+  function updateTag(idx){
+    const answers = getAnswers();
+    const t = el("tag_" + idx);
+    const a = answers[idx];
+    if (!t) return;
+    if (a === null){
+      t.textContent = "⚪ non risposta";
+      t.className = "tag";
+    } else {
+      t.textContent = `🟦 selezionata: ${LETTERS[a]}`;
+      t.className = "tag";
+    }
+  }
+
+  function startQuiz(demo=false){
+    const name = el("name").value.trim();
+    el("who").textContent = "Candidato: " + (name ? name : "—");
+    el("start").style.display = "none";
+    el("quiz").style.display = "";
+    el("result").style.display = "none";
+    el("review").style.display = "none";
+    if (!window.__ANS) window.__ANS = Array(QUESTIONS.length).fill(null);
+
+    if (demo){
+      window.__ANS = Array(QUESTIONS.length).fill(0).map(() => Math.floor(Math.random()*4));
+    } else {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved){
+        try{
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length === QUESTIONS.length){
+            window.__ANS = parsed.map(v => (v === null ? null : Number(v)));
+          }
+        } catch(e){}
+      }
+    }
+    renderQuiz();
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  function saveLocal(){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(getAnswers()));
+    alert("Risposte salvate sul dispositivo (localStorage).");
+  }
+
+  function resetAll(){
+    if (!confirm("Vuoi davvero azzerare tutte le risposte?")) return;
+    window.__ANS = Array(QUESTIONS.length).fill(null);
+    localStorage.removeItem(STORAGE_KEY);
+    renderQuiz();
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  function grade(){
+    const answers = getAnswers();
+    let correct = 0;
+    let blank = 0;
+    const perQ = QUESTIONS.map((item, i) => {
+      const a = answers[i];
+      if (a === null){
+        blank++;
+        return { status:"blank", chosen:null, correct:item.ans };
+      }
+      const ok = (Number(a) === item.ans);
+      if (ok) correct++;
+      return { status: ok ? "ok":"bad", chosen:Number(a), correct:item.ans };
+    });
+    return { correct, blank, perQ };
+  }
+
+  function submit(){
+    const g = grade();
+    const total = QUESTIONS.length;
+    const answered = total - g.blank;
+    const scorePct = Math.round((g.correct / total) * 100);
+
+    el("quiz").style.display = "none";
+    el("result").style.display = "";
+    el("score").textContent = `${g.correct}/${total} (${scorePct}%)`;
+    el("scoreDetail").textContent = `Risposte date: ${answered}/${total} · Non risposte: ${g.blank}`;
+
+    buildReview(g);
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  function buildReview(g){
+    const list = el("reviewList");
+    list.innerHTML = "";
+    const answers = getAnswers();
+
+    g.perQ.forEach((r, i) => {
+      const item = QUESTIONS[i];
+      const box = document.createElement("details");
+      const statusIcon = r.status === "ok" ? "✅" : (r.status === "bad" ? "❌" : "⚪");
+      const tagClass = r.status === "ok" ? "ok" : (r.status === "bad" ? "bad" : "");
+      const chosenTxt = (r.chosen === null) ? "—" : `${LETTERS[r.chosen]}. ${item.opts[r.chosen]}`;
+      const correctTxt = `${LETTERS[item.ans]}. ${item.opts[item.ans]}`;
+
+      box.innerHTML = `
+        <summary>
+          <span class="tag ${tagClass}">${statusIcon} Domanda ${i+1}</span>
+          <span style="margin-left:8px; font-weight:700;">${item.q}</span>
+        </summary>
+        <div style="margin-top:10px;">
+          <div class="muted"><strong>La tua risposta:</strong> ${chosenTxt}</div>
+          <div class="muted"><strong>Risposta corretta:</strong> ${correctTxt}</div>
+        </div>
+      `;
+      list.appendChild(box);
+    });
+  }
+
+  function exportJSON(){
+    const payload = {
+      candidate: el("name").value.trim() || null,
+      created_at: new Date().toISOString(),
+      answers: getAnswers(),
+      score: grade()
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "risposte_test_freud.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  el("btnStart").addEventListener("click", () => startQuiz(false));
+  el("btnDemo").addEventListener("click", () => startQuiz(true));
+  el("btnSave").addEventListener("click", saveLocal);
+  el("btnReset").addEventListener("click", resetAll);
+  el("btnSubmit").addEventListener("click", submit);
+  el("btnExport").addEventListener("click", exportJSON);
+  el("btnReviewToggle").addEventListener("click", () => {
+    const rev = el("review");
+    rev.style.display = (rev.style.display === "none") ? "" : "none";
+  });
+  el("btnRestart").addEventListener("click", () => {
+    el("start").style.display = "";
+    el("quiz").style.display = "none";
+    el("result").style.display = "none";
+    el("review").style.display = "none";
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  setProgress();
+</script>
+</body>
+</html>
